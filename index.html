@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Paesaggio Minimalista CSS</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2c3e50; /* Sfondo scuro per far risaltare il quadro */
+            overflow: hidden;
+        }
+
+        .canvas {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            background: linear-gradient(#87ceeb, #fdb813 80%, #ff8c00); /* Cielo al tramonto */
+            border: 10px solid #fff;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        /* Sole */
+        .sun {
+            position: absolute;
+            bottom: 60px;
+            left: 100px;
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #fff, 0 0 80px #fdb813;
+        }
+
+        /* Montagne */
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            background: #2c3e50;
+            transform: rotate(45deg);
+        }
+
+        .mt-1 { width: 300px; height: 300px; left: -100px; bottom: -150px; background: #1a252f; }
+        .mt-2 { width: 250px; height: 250px; left: 150px; bottom: -120px; background: #2c3e50; }
+        .mt-3 { width: 400px; height: 400px; right: -150px; bottom: -200px; background: #34495e; }
+
+        /* Prato */
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(#27ae60, #1e8449);
+        }
+
+        /* Un piccolo pino stilizzato */
+        .tree {
+            position: absolute;
+            bottom: 50px;
+            right: 150px;
+            z-index: 10;
+        }
+
+        .tree-trunk {
+            width: 10px;
+            height: 20px;
+            background: #5d4037;
+            margin: 0 auto;
+        }
+
+        .tree-leaves {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid #145a32;
+        }
+
+        /* Nuvole animate */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            animation: move 20s linear infinite;
+        }
+
+        .cloud::after, .cloud::before {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+        }
+
+        .c1 { width: 100px; height: 30px; top: 50px; left: -120px; }
+        .c1::after { width: 50px; height: 50px; top: -20px; left: 15px; }
+        .c1::before { width: 40px; height: 40px; top: -10px; left: 45px; }
+
+        @keyframes move {
+            from { transform: translateX(0); }
+            to { transform: translateX(800px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="canvas">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    
+    <div class="mountain mt-1"></div>
+    <div class="mountain mt-3"></div>
+    <div class="mountain mt-2"></div>
+    
+    <div class="grass"></div>
+    
+    <div class="tree">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+    </div>
+</div>
+
+</body>
+</html>
